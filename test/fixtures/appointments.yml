@@ -1,15 +1,15 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  pet_id: 1
-  vet_id: 1
-  date: 2026-04-09 09:16:52
-  reason: MyString
-  status: 1
+  date: 2026-04-15 10:00:00
+  reason: Checkup
+  status: scheduled
+  pet: one
+  vet: one
 
 two:
-  pet_id: 1
-  vet_id: 1
-  date: 2026-04-09 09:16:52
-  reason: MyString
-  status: 1
+  date: 2026-04-16 11:30:00
+  reason: Surgery
+  status: completed
+  pet: two
+  vet: two

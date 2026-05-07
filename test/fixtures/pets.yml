@@ -1,17 +1,17 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
-  species: MyString
-  breed: MyString
-  date_of_birth: 2026-04-09
-  weight: 9.99
-  owner_id: 1
+  name: Rocco
+  species: dog
+  breed: Akita
+  date_of_birth: 2018-09-23
+  weight: 45.7
+  owner: one
 
 two:
-  name: MyString
-  species: MyString
-  breed: MyString
-  date_of_birth: 2026-04-09
-  weight: 9.99
-  owner_id: 1
+  name: Milo
+  species: rabbit
+  breed: Mini Lop
+  date_of_birth: 2024-05-12
+  weight: 15.7
+  owner: two

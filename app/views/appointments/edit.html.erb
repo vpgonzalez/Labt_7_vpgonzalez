@@ -1,0 +1,8 @@
+<h1 class="mb-4">Edit Appointment</h1>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <%= render "form", appointment: @appointment %>
+    <%= link_to "Cancel", @appointment, class: "btn btn-secondary mt-2" %>
+  </div>
+</div>

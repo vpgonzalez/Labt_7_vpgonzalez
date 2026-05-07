@@ -1,0 +1,9 @@
+<h1 class="mb-4">New Treatment</h1>
+<p class="text-muted">For appointment on <%= @appointment.date.strftime("%d-%m-%Y %H:%M") %></p>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <%= render "form", treatment: @treatment %>
+    <%= link_to "Cancel", @appointment, class: "btn btn-secondary mt-2" %>
+  </div>
+</div>

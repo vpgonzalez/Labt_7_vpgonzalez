@@ -91,6 +91,42 @@ pet_6 = owner_3.pets.create(
     weight: 25.2
 )
 
+pet_2.photo.attach(
+  io: File.open(Rails.root.join("db/seeds/pets/images.jpeg")),
+  filename: "images.jpeg",
+  content_type: "image/jpeg"
+)
+
+pet_3.photo.attach(
+  io: File.open(Rails.root.join("db/seeds/pets/images-2.jpeg")),
+  filename: "images-2.jpeg",
+  content_type: "image/jpeg"
+)
+
+pet_1.photo.attach(
+  io: File.open(Rails.root.join("db/seeds/pets/images-1.jpeg")),
+  filename: "images-1.jpeg",
+  content_type: "image/jpeg"
+)
+
+pet_4.photo.attach(
+  io: File.open(Rails.root.join("db/seeds/pets/images-3.jpeg")),
+  filename: "images-3.jpeg",
+  content_type: "image/jpeg"
+)
+
+pet_5.photo.attach(
+  io: File.open(Rails.root.join("db/seeds/pets/images-5.jpeg")),
+  filename: "images-5.jpeg",
+  content_type: "image/jpeg"
+)
+
+pet_6.photo.attach(
+  io: File.open(Rails.root.join("db/seeds/pets/images-4.jpeg")),
+  filename: "images-4.jpeg",
+  content_type: "image/jpeg"
+)
+
 puts "Creating vets..."
 
 vet_1 = Vet.create(
@@ -116,7 +152,7 @@ appointment_1 = Appointment.create(
     vet: vet_2,
     date: DateTime.new(2026, 4, 15, 10, 0, 0),
     reason: "Cross-ligament cut",
-    status: 2
+    status: :completed
 )
 
 appointment_2 = Appointment.create(
@@ -124,7 +160,7 @@ appointment_2 = Appointment.create(
     vet: vet_1,
     date: DateTime.new(2026, 4, 16, 11, 30, 0),
     reason: "Annual checkup",
-    status: 1
+    status: :in_progress
 )
 
 appointment_3 = Appointment.create(
@@ -132,7 +168,7 @@ appointment_3 = Appointment.create(
     vet: vet_2,
     date: DateTime.new(2026, 4, 19, 14, 0, 0),
     reason: "Leg injury",
-    status: 2
+    status: :completed
 )
 
 appointment_4 = Appointment.create(
@@ -140,7 +176,7 @@ appointment_4 = Appointment.create(
     vet: vet_1,
     date: DateTime.new(2026, 4, 13, 12, 0, 0),
     reason: "Vaccination",
-    status: 2
+    status: :completed
 )
 
 appointment_5 = Appointment.create(
@@ -148,7 +184,7 @@ appointment_5 = Appointment.create(
     vet: vet_2,
     date: DateTime.new(2026, 4, 19, 10, 0, 0),
     reason: "Pregnancy",
-    status: 0
+    status: :scheduled
 )
 
 appointment_6 = Appointment.create(
@@ -156,7 +192,7 @@ appointment_6 = Appointment.create(
     vet: vet_1,
     date: DateTime.new(2026, 4, 22, 9, 0, 0),
     reason: "Dental cleaning",
-    status: 1
+    status: :in_progress
 )
 
 puts "Creating treatments..."
@@ -166,7 +202,7 @@ Treatment.create(
     name: "Knee surgery",
     medication: "Antibiotic",
     dosage: "One pill a day",
-    notes: "Operation successfully completed.",
+    clinical_notes: "<h1>Post-surgery recovery</h1><ul><li>Rest for two weeks.</li><li>Daily medication.</li><li><strong>Monitor swelling carefully.</strong></li></ul>",
     administered_at: DateTime.new(2026, 4, 16, 12, 15, 0)
 )
 
@@ -175,7 +211,7 @@ Treatment.create(
     name: "Annual review",
     medication: "Melatonin",
     dosage: "Half a pill every 12 hours",
-    notes: "Complications are visualised in sleep.",
+    clinical_notes: "<h1>Annual review notes</h1><p>The patient shows signs of stress during sleep.</p><ul><li>Observe sleep patterns.</li><li><strong>Schedule a follow-up visit.</strong></li></ul>",
     administered_at: DateTime.new(2026, 4, 16, 12, 0, 0)
 )
 
@@ -184,7 +220,7 @@ Treatment.create(
     name: "Leg injury",
     medication: "Antibiotic cream",
     dosage: "Apply twice daily",
-    notes: "Treatment started during the visit.",
+    clinical_notes: "<h1>Leg injury treatment</h1><ul><li>Clean the affected area.</li><li>Apply antibiotic cream twice daily.</li><li><strong>Avoid intense activity.</strong></li></ul>",
     administered_at: DateTime.new(2026, 4, 17, 12, 15, 0)
 )
 
@@ -193,7 +229,7 @@ Treatment.create(
     name: "Dental cleaning",
     medication: "None",
     dosage: "N/A",
-    notes: "Procedure in process",
+    clinical_notes: "<h1>Dental cleaning</h1><p>Procedure completed successfully.</p><ul><li>Monitor appetite.</li><li>Check gums in one week.</li></ul>",
     administered_at: DateTime.new(2026, 4, 17, 9, 30, 0)
 )
 
@@ -202,7 +238,7 @@ Treatment.create(
     name: "Bandage placement",
     medication: "Topical antiseptic",
     dosage: "Apply before bandaging",
-    notes: "Front leg was stabilized",
+    clinical_notes: "<h1>Bandage placement</h1><p>The front leg was stabilized after surgery.</p><ul><li>Keep bandage dry.</li><li><strong>Replace if loose.</strong></li></ul>",
     administered_at: DateTime.new(2026, 4, 19, 14, 30, 0)
 )
 

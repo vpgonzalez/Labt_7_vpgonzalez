@@ -1,0 +1,8 @@
+<h1 class="mb-4">New Pet</h1>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <%= render "form", pet: @pet %>
+    <%= link_to "Cancel", pets_path, class: "btn btn-secondary mt-2" %>
+  </div>
+</div>
